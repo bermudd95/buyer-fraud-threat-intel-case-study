@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pattern analysis for BTIU-CS-2026-001 (ACC-78421 / RIVER-77).
+Pattern analysis for BTIU-CS-2026-001 (ACC-78421).
 
 Reads synthetic_events.csv and reports:
 - Chronological timeline
@@ -12,6 +12,10 @@ Reads synthetic_events.csv and reports:
 - Requested refund total (not confirmed loss)
 
 Standard library only. Does not determine compromise or approve fraud findings.
+
+Simulation metadata (fixed for this case file):
+  account holder display name = Jordan M. Hale (synthetic)
+  activity tracking label = RIVER-77 (suspicious session / event cluster)
 """
 
 from __future__ import annotations
@@ -23,9 +27,13 @@ from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "synthetic_events.csv"
 
+# Fixed simulation metadata for this case file (not derived from CSV columns)
+CASE_ID = "BTIU-CS-2026-001"
+ACCOUNT_HOLDER_SYNTHETIC = "Jordan M. Hale"
+ACTIVITY_LABEL = "RIVER-77"
+
 
 def parse_ts(value: str) -> datetime:
-    # Supports trailing Z
     if value.endswith("Z"):
         value = value[:-1] + "+00:00"
     return datetime.fromisoformat(value).astimezone(timezone.utc)
@@ -71,14 +79,13 @@ def main() -> None:
 
     account = events[0].get("account_id", "unknown")
     print("=" * 60)
-    print(f"Case analysis: BTIU-CS-2026-001")
-    print(f"Account: {account} (Jordan M. Hale)")
-    print(f"Threat label: RIVER-77")
+    print(f"Case analysis: {CASE_ID}")
+    print(f"Account: {account} ({ACCOUNT_HOLDER_SYNTHETIC}, synthetic)")
+    print(f"Activity tracking label: {ACTIVITY_LABEL} (session/event cluster)")
     print(f"Events: {len(events)}")
     print("=" * 60)
     print()
 
-    # Timeline
     print("Timeline")
     print("-" * 60)
     for e in events:
@@ -95,7 +102,6 @@ def main() -> None:
         print("  " + " | ".join(parts))
     print()
 
-    # Devices / geos (session telemetry only)
     session_events = [e for e in events if e.get("device_id")]
     devices = sorted({e["device_id"] for e in session_events})
     geos = sorted({e["geo"] for e in session_events if e.get("geo")})
@@ -139,7 +145,6 @@ def main() -> None:
         print(f"  First → last post-login order span: {fmt_delta(span)} ({len(post_login_orders)} orders)")
     print()
 
-    # Order-level correlation
     by_order: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
     for e in events:
         oid = (e.get("order_id") or "").strip()
