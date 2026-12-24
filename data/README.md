@@ -1,6 +1,8 @@
 # Data notes — synthetic_events.csv
 
-**Case:** BTIU-CS-2026-001 (ACC-78421 / Jordan M. Hale / RIVER-77)
+**Case:** BTIU-CS-2026-001  
+**Account:** ACC-78421 — Jordan M. Hale *(synthetic identity)*  
+**Activity tracking label:** RIVER-77 *(simulated; suspicious session / event cluster)*
 
 ## Schema
 
@@ -32,7 +34,7 @@
 
 ## What this file does not establish
 
-- Confirmed account compromise or operator identity
+- Confirmed account compromise or session-operator identity
 - Credential acquisition method
 - Cross-account linkage
 - Approved refunds or realized financial loss
