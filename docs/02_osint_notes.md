@@ -9,13 +9,13 @@
 
 From public industry writing on e-commerce ATO:
 
-- Login from a new device or location after a quiet period (dormant or low-activity account).
-- Password reset or password change closely followed by account profile changes (email, phone, shipping address).
-- Rapid use of stored payment methods or loyalty balances after the new session starts.
-- Mismatch signals: IP/geo vs. historical pattern, device fingerprint changes, time-zone inconsistencies.
-- Velocity: multiple orders in a short window after the suspicious login.
+- Login from a new device or location after a quiet period (dormant or low-activity account)
+- Password reset or password change closely followed by account profile changes (email, phone, shipping address)
+- Rapid use of stored payment methods or loyalty balances after the new session starts
+- Mismatch signals: IP/geo vs. historical pattern, device fingerprint changes, time-zone inconsistencies
+- Velocity: multiple orders in a short window after the suspicious login
 
-These are **commonly reported patterns**, not proof by themselves. They become stronger when several appear together in a short time window.
+These patterns are stronger when several appear together in a short time window. Alone, none is proof of compromise.
 
 ---
 
@@ -23,40 +23,38 @@ These are **commonly reported patterns**, not proof by themselves. They become s
 
 Public reporting on refund and return abuse frequently describes:
 
-- Claims of “did not receive” or “item not as described” shortly after carrier delivery confirmation.
-- Serial or repeated refund behavior on the same account or linked accounts.
-- Returns that do not match the original item (wrong item, empty/light package, etc.) — often discovered only after inspection.
-- Address changes near the time of order or return activity.
-- Exploitation of generous or lightly verified refund policies.
+- Claims of “did not receive” or “item not as described” shortly after carrier delivery confirmation
+- Serial or repeated refund behavior on the same account or linked accounts
+- Returns that do not match the original item (wrong item, empty/light package) — often found only after inspection
+- Address changes near the time of order or return activity
+- Exploitation of generous or lightly verified refund policies
 
-Refund abuse can be first-party (the legitimate account holder) or can follow an account takeover. In the synthetic scenario used here, the sequence is framed as **ATO followed by refund/return activity**, which is a pattern discussed in public fraud literature.
-
----
-
-## How ATO and refund abuse are often linked (public discussion)
-
-Public sources note that once an attacker controls an account they may:
-
-1. Change recovery and shipping details.
-2. Place orders using stored payment methods or account credit.
-3. Attempt to extract value through refunds, returns, or loyalty redemption before the legitimate owner notices.
-
-The investigation value is in treating the login/control changes and the later refund behavior as **one modus operandi**, not isolated events.
+Refund abuse can be first-party (legitimate account holder) or can follow account takeover. In this case, the sequence is assessed as ATO followed by refund/return activity.
 
 ---
 
-## Sources consulted (examples of public material)
+## How ATO and refund abuse are often linked
 
-- Industry blog posts and reports discussing ATO signals (new device/login, password change, address change, velocity).
-- Public articles on refund abuse, “did not receive” claims, and return fraud patterns.
-- High-level descriptions of first-party vs. compromised-account abuse in e-commerce.
+Public sources note that once an operator controls an account they may:
 
-(Exact URLs and titles can be expanded in a later revision; this note focuses on the indicator themes used in the case study.)
+1. Change recovery and shipping details
+2. Place orders using stored payment methods or account credit
+3. Attempt to extract value through refunds, returns, or loyalty redemption before the legitimate owner notices
+
+Investigation value comes from treating login/control changes and later refund behavior as one modus operandi, not isolated events.
 
 ---
 
-## Limitations of this research
+## Sources consulted
 
-- No underground marketplace or encrypted-channel collection was performed.
-- Indicators listed above are generalized from public writing; they are not tuned to any specific merchant’s production data.
-- Real investigations would also use internal logs, device graphs, payment risk scores, and case history that are not available in a synthetic exercise.
+- Industry posts and reports on ATO signals (new device/login, password change, address change, velocity)
+- Public articles on refund abuse, “did not receive” claims, and return fraud patterns
+- Descriptions of first-party vs. compromised-account abuse in e-commerce
+
+---
+
+## Limitations
+
+- No underground marketplace or encrypted-channel collection
+- Indicators are generalized from public writing; not tuned to a specific merchant’s production data
+- Live cases would also use internal logs, device graphs, payment risk scores, and full case history
