@@ -1,20 +1,20 @@
 # Buyer Fraud Threat Intelligence Case Study
 
 **Case ID:** BTIU-CS-2026-001  
-**Focus:** Account Takeover (ATO) followed by return/refund abuse  
-**Account:** ACC-78421 — Jordan M. Hale  
-**Threat tracking label:** RIVER-77
+**Focus:** Suspected account takeover (ATO) followed by possible return/refund abuse  
+**Account:** ACC-78421 — Jordan M. Hale *(synthetic identity)*  
+**Activity tracking label:** RIVER-77 *(simulated session / event-cluster label)*
 
 ---
 
 ## Overview
 
-Investigation of a linked buyer-fraud sequence:
+Case materials for a buyer-fraud investigation workflow:
 
 1. Scenario and timeline
-2. Public-source research notes on ATO and refund-abuse indicators
-3. Threat profile with confidence levels
-4. Technique mapping notes
+2. Public-source research notes (with source register)
+3. Threat profile with observed / assessed / hypothesized indicators
+4. ATT&CK-oriented mappings separated from fraud typologies
 5. Intelligence report
 6. Pattern analysis script on the event set
 
@@ -31,6 +31,7 @@ Investigation of a linked buyer-fraud sequence:
 │   ├── 04_attack_mapping.md
 │   └── 05_intelligence_report.md
 ├── data/
+│   ├── README.md
 │   └── synthetic_events.csv
 └── scripts/
     └── pattern_analysis.py
@@ -40,10 +41,12 @@ Investigation of a linked buyer-fraud sequence:
 
 ## Scope and limitations
 
-- Case data is synthetic.
+- All case data is **synthetic**.
 - Research is limited to lawful, publicly available sources. No dark-web access, no adversarial personas, no live targeting of accounts or marketplaces.
+- RIVER-77 is a simulated tracking label for a suspicious session/event cluster — not a confirmed actor identity.
+- Refund figures are **requested** amounts only; the dataset does not record approval or confirmed loss.
 - Detection recommendations are illustrative.
-- Confidence language separates observed evidence from assessment.
+- Confidence language separates observed evidence from assessment and hypothesis.
 
 ---
 
