@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """
-Simple pattern analysis for the synthetic ATO + refund abuse case study.
+Pattern analysis for BTIU-CS-2026-001 (ATO + refund abuse).
 
-Intentional scope:
-- Standard library only
-- Read a small CSV of synthetic events
-- Print a short timeline summary and basic flags
-- Not a production detection system
+Reads the case event CSV and prints a timeline summary plus basic sequence flags.
+Standard library only.
 """
 
 from __future__ import annotations
@@ -30,18 +27,17 @@ def main() -> None:
         return
 
     account = events[0].get("account_id", "unknown")
-    print(f"Account: {account}")
+    print(f"Account: {account} (Jordan M. Hale)")
+    print(f"Threat label: RIVER-77")
     print(f"Total events: {len(events)}")
     print()
 
-    # Event type counts
     type_counts = Counter(e["event_type"] for e in events)
     print("Event type counts:")
     for event_type, count in sorted(type_counts.items()):
         print(f"  {event_type}: {count}")
     print()
 
-    # Simple timeline
     print("Timeline (chronological):")
     for e in events:
         detail = e.get("detail") or ""
@@ -52,10 +48,9 @@ def main() -> None:
         print(f"  {e['timestamp']}  {e['event_type']}{extra}")
     print()
 
-    # Basic flags an investigator might notice
     devices = {e["device_id"] for e in events if e.get("device_id")}
     geos = {e["geo"] for e in events if e.get("geo")}
-    print("Quick observations:")
+    print("Observations:")
     print(f"  Distinct devices: {len(devices)} -> {sorted(devices)}")
     print(f"  Distinct geos: {len(geos)} -> {sorted(geos)}")
 
@@ -71,8 +66,8 @@ def main() -> None:
 
     if has_password_change and has_address_change and has_refund:
         print()
-        print("Flag: password change + address change + refund activity appear in the same account window.")
-        print("This combination is worth reviewing as a possible ATO -> refund abuse sequence.")
+        print("Flag: password change + address change + refund activity in the same account window.")
+        print("Combination is consistent with a possible ATO -> refund abuse sequence (RIVER-77).")
 
 
 if __name__ == "__main__":
