@@ -1,7 +1,7 @@
 # Intelligence Report
 
 **Case ID:** BTIU-CS-2026-001  
-**Title:** Account Takeover Leading to Return/Refund Abuse  
+**Title:** Suspected Account Takeover Leading to Return/Refund Abuse  
 **Subject account:** ACC-78421 (Jordan M. Hale)  
 **Threat designator:** Unattributed session operator (tracking label: RIVER-77)  
 **Report date:** 24 November 2026
@@ -12,15 +12,15 @@
 
 Account ACC-78421, registered to Jordan M. Hale, shows a clustered sequence of a new-device login, password change, shipping address change, multiple orders, and refund/return requests—including a “did not receive” claim after carrier delivery confirmation.
 
-**Assessment (moderate confidence):** The timeline is consistent with account takeover by an unattributed operator (RIVER-77) followed by attempted monetization through refund and return abuse. Individual events can occur in legitimate use; the combination and timing warrant investigative review and support detection design.
+**Assessment (moderate confidence):** The timeline is consistent with suspected account takeover by an unattributed operator (RIVER-77) followed by possible monetization through refund and return abuse. Individual events can occur in legitimate use; the combination and timing warrant investigative review. This case file does not establish confirmed compromise, operator identity, or realized financial loss.
 
 ---
 
 ## 2. Scope and methodology
 
 - Primary data: account event timeline for ACC-78421 (`data/synthetic_events.csv`)
-- Methods: chronological reconstruction, multi-event correlation, comparison against publicly documented ATO and refund-abuse indicators, technique mapping
-- Limitations: no host forensics, no credential-source attribution, no cross-account graph in this case file
+- Methods: chronological reconstruction, multi-event correlation via `order_id`, interval analysis, comparison against publicly documented ATO and refund-abuse indicators, technique mapping
+- Limitations: no host forensics, no credential-source attribution, no cross-account graph, no refund approval/settlement records
 
 ---
 
@@ -30,12 +30,12 @@ Account ACC-78421, registered to Jordan M. Hale, shows a clustered sequence of a
 |-------|--------|
 | Account ID | ACC-78421 |
 | Account holder (name on file) | Jordan M. Hale |
-| Historical device | dev-hist-01 (US-WA) |
-| Suspect session device | dev-new-77 (US-NJ) |
-| Suspect session IP | 198.51.100.23 |
+| Historical device | dev-hist-01 (US-WA synthetic label) |
+| Suspect session device | dev-new-77 (US-NJ synthetic label) |
+| Suspect session IP | 198.51.100.23 (documentation-range address) |
 | Threat tracking label | RIVER-77 |
 
-RIVER-77 is an internal label for the unattributed operator of the new session. No personal identity for the operator has been established.
+RIVER-77 is an internal label for the unattributed operator of the new session. No personal identity for the operator has been established. Geographic labels are scenario attributes, not verified IP geolocation.
 
 ---
 
@@ -44,31 +44,32 @@ RIVER-77 is an internal label for the unattributed operator of the new session. 
 | Time (UTC) | Activity |
 |------------|----------|
 | 2026-11-01 14:22 | Successful login — historical device (dev-hist-01), US-WA |
-| 2026-11-03 09:10 | Low-value order ($28.50) from historical device |
+| 2026-11-03 09:10 | Low-value order ORD-1002 ($28.50) from historical device |
 | 2026-11-15 02:41 | Successful login — new device (dev-new-77), US-NJ |
-| 2026-11-15 02:58 | Password change from new device |
-| 2026-11-15 03:05 | Primary shipping address updated |
-| 2026-11-15 03:40 | Order — apparel ($89.00) |
-| 2026-11-15 04:15 | Order — electronics accessory ($124.00) |
-| 2026-11-15 05:02 | Order — apparel ($67.50) |
-| 2026-11-17 18:00 | Carrier delivery scan — order E006 |
-| 2026-11-18 12:30 | Carrier delivery scan — order E007 |
-| 2026-11-20 10:05 | Refund request — “did not receive” on E006 ($89.00) |
-| 2026-11-21 16:40 | Refund request — “item not as described” on E007 ($124.00) |
+| 2026-11-15 02:58 | Password change from new device (**17 minutes** after login) |
+| 2026-11-15 03:05 | Primary shipping address updated (**7 minutes** after password change) |
+| 2026-11-15 03:40 | Order ORD-1006 — apparel ($89.00) |
+| 2026-11-15 04:15 | Order ORD-1007 — electronics accessory ($124.00) |
+| 2026-11-15 05:02 | Order ORD-1008 — apparel ($67.50) |
+| 2026-11-17 18:00 | Carrier delivery scan — ORD-1006 |
+| 2026-11-18 12:30 | Carrier delivery scan — ORD-1007 |
+| 2026-11-20 10:05 | Refund request — “did not receive” on ORD-1006 ($89.00) |
+| 2026-11-21 16:40 | Refund request — “item not as described” on ORD-1007 ($124.00) |
 | 2026-11-22 09:15 | Additional shipping address change |
+
+Post-login order span (ORD-1006 through ORD-1008): **82 minutes**.  
+Prior observed activity in this file shows a login on 1 Nov and a low-value order on 3 Nov; the file does not establish full account dormancy outside these events.
 
 ---
 
-## 5. Modus operandi
+## 5. Modus operandi (assessed)
 
-Assessed sequence:
-
-1. Access the existing account (credential source not established in this file).
+1. Access the existing account (credential source not established).
 2. Change password and shipping address to establish control.
-3. Place multiple orders using account trust and stored payment capability.
-4. Submit refund/return claims after delivery activity, including at least one claim inconsistent with carrier data.
+3. Place multiple orders using account trust / stored payment capability.
+4. Submit refund/return claims after delivery activity, including one claim inconsistent with carrier data.
 
-The activity is treated as a single linked modus operandi rather than isolated incidents.
+Treated as a linked sequence rather than isolated incidents.
 
 ---
 
@@ -76,20 +77,20 @@ The activity is treated as a single linked modus operandi rather than isolated i
 
 Stronger when observed together:
 
-- First-seen device and geo on an account with prior quiet or low-velocity history
-- Password change within a short window of the new session
-- Shipping address change after the credential change
-- Order velocity above the account’s recent baseline
-- Refund or return claims that conflict with delivery confirmation
+- First-seen device in the case window on an account with limited recent activity in this file
+- Password change within a short window of the new session (17 minutes)
+- Shipping address change shortly after the credential change (7 minutes)
+- Three orders within 82 minutes after control changes
+- Refund requests after delivery scans, including one “did not receive” claim on a delivered order
 
-Detailed confidence breakdown (observed vs. assessed vs. hypothesis) is in `docs/03_threat_profile.md`.
+Confidence breakdown: `docs/03_threat_profile.md`.
 
 ---
 
-## 7. Estimated impact
+## 7. Impact
 
-Refund-related order value in this case file totals **$213.00** across two claims (E006 and E007).  
-Actual loss depends on refund approval, return inspection, and whether the pattern appears on linked accounts. No cross-account linking was completed in this file.
+**Requested** refund value in this case file: **$213.00** (ORD-1006 + ORD-1007).  
+The dataset records requests only. It does not include approval, rejection, settlement, return inspection, or confirmed loss.
 
 ---
 
@@ -104,26 +105,27 @@ Actual loss depends on refund approval, return inspection, and whether the patte
 **Investigations / enforcement**
 
 - Preserve full login, device, address, order, delivery, and refund timelines for ACC-78421
-- Document claim language against delivery evidence
+- Document claim language against delivery evidence (especially ORD-1006)
 - If the same device, IP, or address pattern appears on additional accounts, package for Legal and policy enforcement review
 
 **Collection gaps**
 
-- Credential acquisition method (phishing, stuffing, purchase, or other) not established
+- Credential acquisition method not established
 - No multi-account linkage in this file
-- No production device-intelligence or payment-risk score fields included
+- No production device-intelligence or payment-risk score fields
+- No refund outcome records
 
 ---
 
 ## 9. Technique notes
 
-Primary themes: use of valid accounts, account manipulation (credential and address control), and monetization through refund/return policy abuse. See `docs/04_attack_mapping.md`.
+Primary themes: use of valid accounts, account manipulation (credential and address control), and attempted monetization through refund/return policy abuse. See `docs/04_attack_mapping.md`.
 
 ---
 
 ## 10. Confidence statement
 
-Moderate confidence that the observed sequence represents account takeover by RIVER-77 followed by refund/return abuse, based on timeline correlation and indicator clustering. Higher confidence would require additional internal signals (device graph, payment risk, linked accounts, or credential-source evidence).
+Moderate confidence that the observed sequence is consistent with suspected account takeover by RIVER-77 followed by possible refund/return abuse, based on timeline correlation and indicator clustering. The case file does not establish account compromise, operator identity, credential source, or realized loss. Higher confidence would require additional internal signals (device graph, payment risk, linked accounts, credential-source evidence, and refund outcomes).
 
 ---
 
