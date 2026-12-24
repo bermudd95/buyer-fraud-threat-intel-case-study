@@ -1,41 +1,41 @@
 # Intelligence Report
 
 **Case ID:** BTIU-CS-2026-001  
-**Title:** Suspected Account Takeover Leading to Return/Refund Abuse  
-**Subject account:** ACC-78421 (Jordan M. Hale)  
-**Threat designator:** Unattributed session operator (tracking label: RIVER-77)  
-**Report date:** 24 November 2026
+**Title:** Suspected Account Takeover Leading to Possible Return/Refund Abuse  
+**Subject account:** ACC-78421 (Jordan M. Hale — *synthetic identity*)  
+**Activity tracking label:** RIVER-77 (*simulated; assigned to the suspicious session and associated event cluster*)  
+**Report date:** 24 November 2026 (*simulated report date*)
 
 ---
 
 ## 1. Executive summary
 
-Account ACC-78421, registered to Jordan M. Hale, shows a clustered sequence of a new-device login, password change, shipping address change, multiple orders, and refund/return requests—including a “did not receive” claim after carrier delivery confirmation.
+Account ACC-78421, registered to Jordan M. Hale (synthetic), shows a clustered sequence of a new-device login, password change, shipping address change, multiple orders, and refund/return requests—including a “did not receive” claim after carrier delivery confirmation.
 
-**Assessment (moderate confidence):** The timeline is consistent with suspected account takeover by an unattributed operator (RIVER-77) followed by possible monetization through refund and return abuse. Individual events can occur in legitimate use; the combination and timing warrant investigative review. This case file does not establish confirmed compromise, operator identity, or realized financial loss.
+**Assessment (moderate confidence on pattern only):** The timeline is consistent with **suspected** account takeover followed by **possible** monetization through refund and return abuse. RIVER-77 is a simulated tracking label for the suspicious session and associated activity cluster; it does not identify a confirmed individual or group. Individual events can occur in legitimate use; the combination and timing warrant investigative review. This case file does not establish confirmed compromise, session-operator identity, credential source, or realized financial loss.
 
 ---
 
 ## 2. Scope and methodology
 
 - Primary data: account event timeline for ACC-78421 (`data/synthetic_events.csv`)
-- Methods: chronological reconstruction, multi-event correlation via `order_id`, interval analysis, comparison against publicly documented ATO and refund-abuse indicators, technique mapping
+- Methods: chronological reconstruction, multi-event correlation via `order_id`, interval analysis, comparison against publicly documented ATO and refund-abuse indicators, technique/typology mapping
 - Limitations: no host forensics, no credential-source attribution, no cross-account graph, no refund approval/settlement records
 
 ---
 
-## 3. Subject and threat identifiers
+## 3. Subject and activity identifiers
 
 | Field | Value |
 |-------|--------|
 | Account ID | ACC-78421 |
-| Account holder (name on file) | Jordan M. Hale |
+| Account holder (name on file) | Jordan M. Hale *(synthetic)* |
 | Historical device | dev-hist-01 (US-WA synthetic label) |
-| Suspect session device | dev-new-77 (US-NJ synthetic label) |
-| Suspect session IP | 198.51.100.23 (documentation-range address) |
-| Threat tracking label | RIVER-77 |
+| Suspicious session device | dev-new-77 (US-NJ synthetic label) |
+| Suspicious session IP | 198.51.100.23 (documentation-range address) |
+| Activity tracking label | RIVER-77 *(simulated session/event-cluster label)* |
 
-RIVER-77 is an internal label for the unattributed operator of the new session. No personal identity for the operator has been established. Geographic labels are scenario attributes, not verified IP geolocation.
+Geographic labels are scenario attributes, not verified IP geolocation. RIVER-77 does not represent a confirmed threat actor identity.
 
 ---
 
@@ -58,18 +58,18 @@ RIVER-77 is an internal label for the unattributed operator of the new session. 
 | 2026-11-22 09:15 | Additional shipping address change |
 
 Post-login order span (ORD-1006 through ORD-1008): **82 minutes**.  
-Prior observed activity in this file shows a login on 1 Nov and a low-value order on 3 Nov; the file does not establish full account dormancy outside these events.
+Prior observed activity in this file shows a login on 1 Nov and a low-value order on 3 Nov as **separate** events. The file does not establish full account dormancy outside these recorded events.
 
 ---
 
 ## 5. Modus operandi (assessed)
 
-1. Access the existing account (credential source not established).
-2. Change password and shipping address to establish control.
-3. Place multiple orders using account trust / stored payment capability.
-4. Submit refund/return claims after delivery activity, including one claim inconsistent with carrier data.
+1. Access the existing account using credentials; the source and legitimacy of those credentials are not established.
+2. Change the password and shipping address.
+3. Place multiple orders using the account’s stored payment capability.
+4. Submit refund/return requests after delivery activity, including a claim inconsistent with a carrier delivery scan.
 
-Treated as a linked sequence rather than isolated incidents.
+Treated as a candidate linked sequence rather than isolated incidents.
 
 ---
 
@@ -89,8 +89,8 @@ Confidence breakdown: `docs/03_threat_profile.md`.
 
 ## 7. Impact
 
-**Requested** refund value in this case file: **$213.00** (ORD-1006 + ORD-1007).  
-The dataset records requests only. It does not include approval, rejection, settlement, return inspection, or confirmed loss.
+The two refund requests total **$213.00** in **claimed / requested** order value (ORD-1006 + ORD-1007).  
+This figure represents requested refunds, **not** confirmed financial loss. Refund approval, payment reversal, recovery, and return-inspection outcomes are not included in the available dataset.
 
 ---
 
@@ -117,15 +117,19 @@ The dataset records requests only. It does not include approval, rejection, sett
 
 ---
 
-## 9. Technique notes
+## 9. Technique and typology notes
 
-Primary themes: use of valid accounts, account manipulation (credential and address control), and attempted monetization through refund/return policy abuse. See `docs/04_attack_mapping.md`.
+ATT&CK-oriented concepts (valid accounts; possible account manipulation) are documented separately from fraud typologies (suspected ATO; possible return/refund abuse). See `docs/04_attack_mapping.md`.
 
 ---
 
 ## 10. Confidence statement
 
-Moderate confidence that the observed sequence is consistent with suspected account takeover by RIVER-77 followed by possible refund/return abuse, based on timeline correlation and indicator clustering. The case file does not establish account compromise, operator identity, credential source, or realized loss. Higher confidence would require additional internal signals (device graph, payment risk, linked accounts, credential-source evidence, and refund outcomes).
+**Moderate confidence** that the observed sequence is consistent with **suspected** account takeover followed by **possible** refund/return abuse, based on timeline correlation and indicator clustering.
+
+**Low / undetermined confidence** regarding session-operator identity, credential source, and any broader group affiliation.
+
+The case file does not establish account compromise, operator identity, credential source, or realized loss. Higher pattern confidence would require additional internal signals (device graph, payment risk, linked accounts, credential-source evidence, and refund outcomes).
 
 ---
 
