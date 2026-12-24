@@ -1,0 +1,14 @@
+event_id,account_id,timestamp,event_type,device_id,ip_address,geo,detail,amount_usd
+E001,ACC-78421,2026-11-01T14:22:00Z,login,dev-hist-01,203.0.113.40,US-WA,successful_login,
+E002,ACC-78421,2026-11-03T09:10:00Z,order,dev-hist-01,203.0.113.40,US-WA,order_low_value,28.50
+E003,ACC-78421,2026-11-15T02:41:00Z,login,dev-new-77,198.51.100.23,US-NJ,successful_login_new_device,
+E004,ACC-78421,2026-11-15T02:58:00Z,password_change,dev-new-77,198.51.100.23,US-NJ,password_updated,
+E005,ACC-78421,2026-11-15T03:05:00Z,address_change,dev-new-77,198.51.100.23,US-NJ,shipping_address_updated,
+E006,ACC-78421,2026-11-15T03:40:00Z,order,dev-new-77,198.51.100.23,US-NJ,order_apparel,89.00
+E007,ACC-78421,2026-11-15T04:15:00Z,order,dev-new-77,198.51.100.23,US-NJ,order_electronics_accessory,124.00
+E008,ACC-78421,2026-11-15T05:02:00Z,order,dev-new-77,198.51.100.23,US-NJ,order_apparel,67.50
+E009,ACC-78421,2026-11-17T18:00:00Z,delivery_scan,dev-new-77,,,carrier_delivered_order_E006,
+E010,ACC-78421,2026-11-18T12:30:00Z,delivery_scan,dev-new-77,,,carrier_delivered_order_E007,
+E011,ACC-78421,2026-11-20T10:05:00Z,refund_request,dev-new-77,198.51.100.23,US-NJ,did_not_receive_claim_E006,89.00
+E012,ACC-78421,2026-11-21T16:40:00Z,refund_request,dev-new-77,198.51.100.23,US-NJ,item_not_as_described_E007,124.00
+E013,ACC-78421,2026-11-22T09:15:00Z,address_change,dev-new-77,198.51.100.23,US-NJ,shipping_address_updated_again,
