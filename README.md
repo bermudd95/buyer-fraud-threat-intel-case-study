@@ -5,18 +5,21 @@
 **Account:** ACC-78421 — Jordan M. Hale *(synthetic identity)*  
 **Activity tracking label:** RIVER-77 *(simulated session / event-cluster label)*
 
+Portfolio investigation materials: scenario, public-source notes, threat profile, technique/typology mapping, intelligence report, synthetic event data, and a pattern-analysis script.
+
 ---
 
-## Overview
+## How to read this repo
 
-Case materials for a buyer-fraud investigation workflow:
-
-1. Scenario and timeline
-2. Public-source research notes (with source register)
-3. Threat profile with observed / assessed / hypothesized indicators
-4. ATT&CK-oriented mappings separated from fraud typologies
-5. Intelligence report
-6. Pattern analysis script on the event set
+| Order | Document | Purpose |
+|-------|----------|---------|
+| 1 | `docs/01_scenario.md` | Case narrative and high-level timeline |
+| 2 | `data/synthetic_events.csv` | Event-level evidence |
+| 3 | `docs/02_osint_notes.md` | Public indicator context + source register |
+| 4 | `docs/03_threat_profile.md` | Observed / assessed / hypothesis tiers |
+| 5 | `docs/04_attack_mapping.md` | ATT&CK concepts vs fraud typologies |
+| 6 | `docs/05_intelligence_report.md` | Formal intelligence report |
+| 7 | `scripts/pattern_analysis.py` | Reproducible timeline and correlation checks |
 
 ---
 
@@ -24,6 +27,7 @@ Case materials for a buyer-fraud investigation workflow:
 
 ```
 ├── README.md
+├── LICENSE
 ├── docs/
 │   ├── 01_scenario.md
 │   ├── 02_osint_notes.md
@@ -54,7 +58,45 @@ Case materials for a buyer-fraud investigation workflow:
 
 ```bash
 cd scripts
-python pattern_analysis.py
+python3 pattern_analysis.py
 ```
 
 Requires Python 3.10+. Standard library only.
+
+### Sample output (abbreviated)
+
+```
+============================================================
+Case analysis: BTIU-CS-2026-001
+Account: ACC-78421 (Jordan M. Hale, synthetic)
+Activity tracking label: RIVER-77 (session/event cluster)
+Events: 13
+============================================================
+
+Key intervals (observed)
+------------------------------------------------------------
+  Historical login → new login: 13 days 12 hours
+  New login → password change: 17 minutes
+  Password change → first address change: 7 minutes
+  First → last post-login order span: 82 minutes (3 orders)
+
+Order-level correlation
+------------------------------------------------------------
+  ORD-1006: order=True delivery=True refund=True amount=$89.00
+    Discrepancy: 'did not receive' refund after delivery scan
+  ORD-1007: order=True delivery=True refund=True amount=$124.00
+
+Requested refund value
+------------------------------------------------------------
+  Total requested on refund_request rows: $213.00
+  Note: requests only — dataset does not record approval, settlement, or confirmed loss.
+
+These indicators support further investigation. They do not by themselves establish
+account compromise, operator identity, credential source, or realized financial loss.
+```
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
